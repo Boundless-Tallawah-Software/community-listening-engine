@@ -58,6 +58,24 @@
         </div>
 
         <main>
+            <section class="form-section offer-section" aria-labelledby="offerHeading">
+                <h2 id="offerHeading">Optional offer</h2>
+                <div class="offer-details">
+                    <h3 id="offerTitle"></h3>
+                    <p id="offerDescription"></p>
+                    <p id="offerPrice" class="offer-price"></p>
+                </div>
+                <div class="offer-selection">
+                    <input type="checkbox" id="offerSelector" aria-describedby="offerError paymentNote">
+                    <label for="offerSelector">Select this offer</label>
+                </div>
+                <p id="offerError" class="offer-error" role="alert" aria-live="assertive" hidden></p>
+                <div class="offer-actions">
+                    <button type="button" id="checkoutButton" class="btn btn-primary" disabled>Continue to secure payment</button>
+                    <p id="paymentNote">Payment continues securely on Stripe, where you will enter all payment details.</p>
+                </div>
+            </section>
+
             <form id="prospectForm">
                 <div class="form-section">
                     <h2>Owner Information</h2>
@@ -122,7 +140,7 @@
         </footer>
     </div>
 
-    <script src="/static/app.js"></script>
+    <script type="module" src="/static/app.js"></script>
     <script>
         // Set initial message - can be changed via API or environment variables
         const infoMessage = document.getElementById('infoMessage');

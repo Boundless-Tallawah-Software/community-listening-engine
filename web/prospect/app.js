@@ -1,7 +1,20 @@
+import { initializeOffer } from './offer-ui.js';
+
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('prospectForm');
     const successMessage = document.getElementById('successMessage');
     const submitButton = form.querySelector('button[type="submit"]');
+
+    initializeOffer({
+        elements: {
+            title: document.getElementById('offerTitle'),
+            description: document.getElementById('offerDescription'),
+            price: document.getElementById('offerPrice'),
+            selector: document.getElementById('offerSelector'),
+            checkoutButton: document.getElementById('checkoutButton'),
+            error: document.getElementById('offerError'),
+        },
+    });
 
     // Success toast notification
     function showSuccessToast(message) {

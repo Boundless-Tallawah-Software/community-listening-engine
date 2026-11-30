@@ -10,7 +10,7 @@
   "scripts": {
     "lint": "echo 'Linting skipped'",
     "build": "wrangler deploy --dry-run --config wrangler.toml && wrangler deploy --dry-run --config wrangler.transcription.toml",
-    "test": "TS_NODE_FILES=true node --loader ts-node/esm tests/worker.test.ts && TS_NODE_FILES=true node --loader ts-node/esm tests/queue-transcription.test.ts && node tests/pages-functions.test.js",
+    "test": "TS_NODE_FILES=true node --loader ts-node/esm tests/worker.test.ts && TS_NODE_FILES=true node --loader ts-node/esm tests/queue-transcription.test.ts && node tests/pages-functions.test.js && node --test tests/prospect-offers.test.js",
     "build:pages": "node scripts/build_pages.mjs",
     "deploy:pages": "bash scripts/deploy_pages.sh",
     "deploy:webhook": "wrangler deploy --config wrangler.toml",

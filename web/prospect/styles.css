@@ -254,6 +254,74 @@ main {
     color: var(--on-secondary-container);
 }
 
+/* Optional Offer */
+.offer-details h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: var(--spacing-stack-sm);
+}
+
+.offer-details p,
+.offer-actions p {
+    color: var(--on-surface-variant);
+    line-height: var(--body-md-line-height);
+}
+
+.offer-details .offer-price {
+    margin-top: var(--spacing-stack-md);
+    font-size: var(--headline-md);
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.offer-selection {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-stack-md);
+    margin-top: var(--spacing-stack-lg);
+}
+
+.offer-selection input {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    accent-color: var(--primary);
+}
+
+.offer-selection label {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.offer-selection input:focus-visible,
+.offer-selection label:focus-visible {
+    outline: 3px solid var(--surface-tint);
+    outline-offset: 3px;
+}
+
+.offer-error {
+    margin-top: var(--spacing-stack-md);
+    padding: var(--spacing-stack-md);
+    border-radius: var(--radius-md);
+    background: var(--error-container);
+    color: var(--on-error-container);
+}
+
+.offer-actions {
+    margin-top: var(--spacing-stack-lg);
+}
+
+.offer-actions .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.offer-actions p {
+    margin-top: var(--spacing-stack-md);
+    font-size: var(--label-md);
+}
+
 /* Success Message */
 .success-message {
     background: var(--surface-container-lowest);
