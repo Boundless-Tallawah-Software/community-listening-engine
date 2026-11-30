@@ -164,6 +164,10 @@ main {
     margin-bottom: var(--spacing-stack-lg);
 }
 
+.offer-section {
+    border-color: #FFD100;
+}
+
 .form-section h2 {
     font-family: var(--font-display);
     font-size: var(--headline-md);
@@ -273,6 +277,11 @@ main {
     font-size: var(--headline-md);
     font-weight: 600;
     color: var(--primary);
+}
+
+.offer-details a.btn {
+    margin-top: var(--spacing-stack-md);
+    display: inline-block;
 }
 
 .offer-selection {
