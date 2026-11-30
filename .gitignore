@@ -58,3 +58,4 @@ PATCH_WRAPPER
 
 # PI agent
 .pi/
+.wrangler/
