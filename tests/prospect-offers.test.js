@@ -12,7 +12,7 @@ class FakeElement {
         this.checked = false;
         this.disabled = false;
         this.hidden = false;
-        this.textContent = 'Your offer has been pre-selected from the link you followed. Please fill out your conversation details above, then continue to secure payment.';
+        this.textContent = 'Your offer has been pre-selected from the link you followed. Please use the form below to tell us how we can help, then continue to secure payment.';
         this.listeners = new Map();
     }
 
@@ -133,7 +133,7 @@ test('a valid offer code displays preselection guidance without redirecting', as
 
     assert.equal(elements.selector.checked, true);
     assert.equal(elements.preselectedMessage.hidden, false);
-    assert.match(elements.preselectedMessage.textContent, /fill out your conversation details/);
+    assert.match(elements.preselectedMessage.textContent, /use the form below to tell us how we can help/);
     assert.deepEqual(navigations, []);
     assert.equal(submissions, 0);
 });
