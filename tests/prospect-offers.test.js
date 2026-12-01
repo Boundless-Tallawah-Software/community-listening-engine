@@ -232,7 +232,7 @@ test('a submitted conversation stays on the page when the Payment Link is invali
     let submissions = 0;
     const { elements, navigations } = setup({
         search: `?offer=${DEFAULT_OFFER_CODE}`,
-        offers: [OFFERS[0]],
+        offers: [{ ...OFFERS[0], paymentLinkUrl: 'REPLACE_WITH_STRIPE_PAYMENT_LINK' }],
         submitConversation: async () => {
             submissions += 1;
             return true;

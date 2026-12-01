@@ -23,7 +23,6 @@ export const OFFERS = Object.freeze([
         currency: 'USD',
         active: true,
         expiresAt: '2027-02-15T23:59:59-04:00',
-        // Configuration placeholder: replace with this offer's real https://buy.stripe.com/ Payment Link.
-        paymentLinkUrl: 'REPLACE_WITH_STRIPE_PAYMENT_LINK',
+        paymentLinkUrl: 'https://buy.stripe.com/aFabJ0a1Zgs86Pw8jU7kc00',
     }),
 ]);
