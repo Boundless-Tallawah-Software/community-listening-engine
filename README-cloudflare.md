@@ -14,7 +14,7 @@ The `main` CI deployment uploads the Pages site and its Functions. Same-reposito
 
 ### Optional offer and Stripe Payment Link
 
-The prospect page displays one optional offer from the typed static configuration in `web/prospect/offers.js`. The default offer is shown without being selected; an active, unexpired offer can be displayed and selected with `/prospect?offer=CODE`. URL selection never submits the contact form or starts payment, and the contact form remains independent of offer selection.
+The prospect page displays one optional offer below the conversation fields from the typed static configuration in `web/prospect/offers.js`. The default offer is shown without being selected; an active, unexpired offer can be displayed and selected with `/prospect?offer=CODE`. URL selection shows guidance but never submits the contact form or starts payment automatically. The contact form can still be submitted independently without selecting an offer. When a visitor selects an offer and activates checkout, the completed and valid conversation is submitted first; Stripe navigation occurs only after that submission succeeds.
 
 Before enabling checkout, replace `REPLACE_WITH_STRIPE_PAYMENT_LINK` with the offer's real Stripe Payment Link. Only HTTPS URLs on `buy.stripe.com` are accepted. The placeholder intentionally produces an inline configuration error instead of redirecting. Configure each entry's unique code, content, optional price and currency, active status, optional ISO expiration date, and Payment Link in that file; no API, database, payment SDK, or Stripe secret key is used. Stripe collects all payment details on its hosted page.
 

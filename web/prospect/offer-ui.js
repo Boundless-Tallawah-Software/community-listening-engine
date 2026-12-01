@@ -35,6 +35,7 @@ export function initializeOffer({
     defaultCode = DEFAULT_OFFER_CODE,
     now = new Date(),
     navigate = (url) => window.location.assign(url),
+    submitConversation = async () => true,
 }) {
     const requestedCode = new URLSearchParams(search).get('offer');
     const requestedOffer = requestedCode
@@ -49,6 +50,7 @@ export function initializeOffer({
     }
 
     let selectedOffer = urlOffer;
+    let submitting = false;
     let redirecting = false;
 
     elements.title.textContent = displayedOffer.title;
@@ -57,6 +59,7 @@ export function initializeOffer({
     elements.price.hidden = !elements.price.textContent;
     elements.selector.checked = Boolean(selectedOffer);
     elements.checkoutButton.disabled = !selectedOffer;
+    elements.preselectedMessage.hidden = !urlOffer;
 
     function showError(message) {
         elements.error.textContent = message;
@@ -80,16 +83,40 @@ export function initializeOffer({
         showError(wantsSelection && !selectedOffer ? 'This offer is unavailable.' : '');
     });
 
-    elements.checkoutButton.addEventListener('click', () => {
-        if (redirecting || !selectedOffer) return;
-        if (!isValidStripePaymentLink(selectedOffer.paymentLinkUrl)) {
-            showError('Secure payment is not configured for this offer yet. Please use the contact form below.');
+    elements.checkoutButton.addEventListener('click', async () => {
+        if (submitting || redirecting || !selectedOffer) return;
+        submitting = true;
+        elements.checkoutButton.disabled = true;
+        elements.checkoutButton.textContent = 'Submitting conversation…';
+        showError('');
+
+        try {
+            const submitted = await submitConversation();
+            if (!submitted) {
+                submitting = false;
+                elements.checkoutButton.disabled = false;
+                elements.checkoutButton.textContent = 'Continue to secure payment';
+                return;
+            }
+        } catch (error) {
+            submitting = false;
+            elements.checkoutButton.disabled = false;
+            elements.checkoutButton.textContent = 'Continue to secure payment';
+            showError(error.message || 'Your conversation could not be submitted. Please correct the form and try again.');
             return;
         }
 
+        if (!isValidStripePaymentLink(selectedOffer.paymentLinkUrl)) {
+            submitting = false;
+            elements.checkoutButton.disabled = false;
+            elements.checkoutButton.textContent = 'Continue to secure payment';
+            showError('Your conversation was submitted, but secure payment is not configured for this offer yet.');
+            return;
+        }
+
+        submitting = false;
         redirecting = true;
         elements.selector.disabled = true;
-        elements.checkoutButton.disabled = true;
         elements.checkoutButton.textContent = 'Redirecting to Stripe…';
         showError('');
         navigate(selectedOffer.paymentLinkUrl);

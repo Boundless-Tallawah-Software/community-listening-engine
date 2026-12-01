@@ -12,7 +12,7 @@ class FakeElement {
         this.checked = false;
         this.disabled = false;
         this.hidden = false;
-        this.textContent = '';
+        this.textContent = 'Your offer has been pre-selected from the link you followed. Please fill out your conversation details above, then continue to secure payment.';
         this.listeners = new Map();
     }
 
@@ -20,12 +20,17 @@ class FakeElement {
         this.listeners.set(type, listener);
     }
 
-    dispatch(type) {
-        this.listeners.get(type)?.();
+    async dispatch(type) {
+        await this.listeners.get(type)?.();
     }
 }
 
-function setup({ search = '', offers = [configuredOffer], defaultCode = DEFAULT_OFFER_CODE } = {}) {
+function setup({
+    search = '',
+    offers = [configuredOffer],
+    defaultCode = DEFAULT_OFFER_CODE,
+    submitConversation = async () => true,
+} = {}) {
     const elements = {
         title: new FakeElement(),
         description: new FakeElement(),
@@ -33,6 +38,7 @@ function setup({ search = '', offers = [configuredOffer], defaultCode = DEFAULT_
         selector: new FakeElement(),
         checkoutButton: new FakeElement(),
         error: new FakeElement(),
+        preselectedMessage: new FakeElement(),
     };
     const navigations = [];
 
@@ -43,6 +49,7 @@ function setup({ search = '', offers = [configuredOffer], defaultCode = DEFAULT_
         defaultCode,
         now: NOW,
         navigate: (url) => navigations.push(url),
+        submitConversation,
     });
 
     return { elements, navigations };
@@ -114,41 +121,129 @@ test('an expired offer code announces an error and cannot be selected', () => {
     assert.equal(elements.checkoutButton.disabled, true);
 });
 
-test('the CTA uses only the configured Payment Link and prevents duplicate actions', () => {
-    const { elements, navigations } = setup({ search: `?offer=${DEFAULT_OFFER_CODE}` });
+test('a valid offer code displays preselection guidance without redirecting', async () => {
+    let submissions = 0;
+    const { elements, navigations } = setup({
+        search: `?campaign=offer-page&offer=${DEFAULT_OFFER_CODE}`,
+        submitConversation: async () => {
+            submissions += 1;
+            return true;
+        },
+    });
 
+    assert.equal(elements.selector.checked, true);
+    assert.equal(elements.preselectedMessage.hidden, false);
+    assert.match(elements.preselectedMessage.textContent, /fill out your conversation details/);
     assert.deepEqual(navigations, []);
-    elements.checkoutButton.dispatch('click');
-    elements.checkoutButton.dispatch('click');
+    assert.equal(submissions, 0);
+});
 
-    assert.deepEqual(navigations, [CONFIGURED_PAYMENT_LINK]);
+test('an unknown offer code does not show preselection guidance', () => {
+    const { elements } = setup({ search: '?offer=not-configured' });
+    assert.equal(elements.preselectedMessage.hidden, true);
+});
+
+test('checkout submits the conversation before navigating and prevents duplicate actions', async () => {
+    const actions = [];
+    let releaseSubmission;
+    const submission = new Promise((resolve) => {
+        releaseSubmission = () => {
+            actions.push('submitted');
+            resolve(true);
+        };
+    });
+    const { elements, navigations } = setup({
+        search: `?offer=${DEFAULT_OFFER_CODE}`,
+        submitConversation: () => {
+            actions.push('submit');
+            return submission;
+        },
+    });
+
+    const firstClick = elements.checkoutButton.dispatch('click');
+    const secondClick = elements.checkoutButton.dispatch('click');
+    assert.deepEqual(actions, ['submit']);
+    assert.deepEqual(navigations, []);
     assert.equal(elements.checkoutButton.disabled, true);
+
+    releaseSubmission();
+    await Promise.all([firstClick, secondClick]);
+    assert.deepEqual(actions, ['submit', 'submitted']);
+    assert.deepEqual(navigations, [CONFIGURED_PAYMENT_LINK]);
     assert.equal(elements.selector.disabled, true);
     assert.equal(elements.checkoutButton.textContent, 'Redirecting to Stripe…');
 });
 
-test('a visitor can explicitly select the default offer before checkout', () => {
-    const { elements, navigations } = setup();
+test('an incomplete conversation prevents checkout and restores the CTA', async () => {
+    let submissions = 0;
+    const { elements, navigations } = setup({
+        search: `?offer=${DEFAULT_OFFER_CODE}`,
+        submitConversation: async () => {
+            submissions += 1;
+            return false;
+        },
+    });
 
+    await elements.checkoutButton.dispatch('click');
+    assert.equal(submissions, 1);
+    assert.deepEqual(navigations, []);
+    assert.equal(elements.selector.disabled, false);
+    assert.equal(elements.checkoutButton.disabled, false);
+    assert.equal(elements.checkoutButton.textContent, 'Continue to secure payment');
+});
+
+test('a failed conversation submission prevents checkout and announces the error', async () => {
+    const { elements, navigations } = setup({
+        search: `?offer=${DEFAULT_OFFER_CODE}`,
+        submitConversation: async () => {
+            throw new Error('Submission failed');
+        },
+    });
+
+    await elements.checkoutButton.dispatch('click');
+    assert.deepEqual(navigations, []);
+    assert.equal(elements.error.hidden, false);
+    assert.equal(elements.error.textContent, 'Submission failed');
+    assert.equal(elements.selector.disabled, false);
+    assert.equal(elements.checkoutButton.disabled, false);
+});
+
+test('a visitor can explicitly select the default offer before checkout', async () => {
+    let submissions = 0;
+    const { elements, navigations } = setup({
+        submitConversation: async () => {
+            submissions += 1;
+            return true;
+        },
+    });
+
+    assert.equal(elements.preselectedMessage.hidden, true);
     elements.selector.checked = true;
-    elements.selector.dispatch('change');
+    await elements.selector.dispatch('change');
     assert.equal(elements.checkoutButton.disabled, false);
     assert.deepEqual(navigations, []);
 
-    elements.checkoutButton.dispatch('click');
+    await elements.checkoutButton.dispatch('click');
+    assert.equal(submissions, 1);
     assert.deepEqual(navigations, [CONFIGURED_PAYMENT_LINK]);
 });
 
-test('an invalid Payment Link shows an error instead of redirecting', () => {
+test('a submitted conversation stays on the page when the Payment Link is invalid', async () => {
+    let submissions = 0;
     const { elements, navigations } = setup({
         search: `?offer=${DEFAULT_OFFER_CODE}`,
         offers: [OFFERS[0]],
+        submitConversation: async () => {
+            submissions += 1;
+            return true;
+        },
     });
 
-    elements.checkoutButton.dispatch('click');
+    await elements.checkoutButton.dispatch('click');
 
+    assert.equal(submissions, 1);
     assert.deepEqual(navigations, []);
     assert.equal(elements.error.hidden, false);
-    assert.match(elements.error.textContent, /not configured/);
+    assert.match(elements.error.textContent, /conversation was submitted/);
     assert.equal(elements.checkoutButton.disabled, false);
 });

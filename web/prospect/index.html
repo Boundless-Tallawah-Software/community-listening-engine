@@ -58,25 +58,6 @@
         </div>
 
         <main>
-            <section class="form-section offer-section" aria-labelledby="offerHeading">
-                <h2 id="offerHeading">Optional offer</h2>
-                <div class="offer-details">
-                    <h3 id="offerTitle"></h3>
-                    <p id="offerDescription"></p>
-                    <p id="offerPrice" class="offer-price"></p>
-                    <a href="https://www.boundless-tallawah.com/offer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">See full offer details</a>
-                </div>
-                <div class="offer-selection">
-                    <input type="checkbox" id="offerSelector" aria-describedby="offerError paymentNote">
-                    <label for="offerSelector">Select this offer</label>
-                </div>
-                <p id="offerError" class="offer-error" role="alert" aria-live="assertive" hidden></p>
-                <div class="offer-actions">
-                    <button type="button" id="checkoutButton" class="btn btn-primary" disabled>Continue to secure payment</button>
-                    <p id="paymentNote">Payment continues securely on Stripe, where you will enter all payment details.</p>
-                </div>
-            </section>
-
             <form id="prospectForm">
                 <div class="form-section">
                     <h2>Owner Information</h2>
@@ -121,6 +102,26 @@
                         <textarea id="manualProcess" name="manual_process" rows="6" placeholder="Describe the process you currently use..."></textarea>
                     </div>
                 </div>
+
+                <section class="form-section offer-section" aria-labelledby="offerHeading">
+                    <h2 id="offerHeading">Optional offer</h2>
+                    <p id="offerPreselectedMessage" class="offer-info" role="status" hidden>Your offer has been pre-selected from the link you followed. Please fill out your conversation details above, then continue to secure payment.</p>
+                    <div class="offer-details">
+                        <h3 id="offerTitle"></h3>
+                        <p id="offerDescription"></p>
+                        <p id="offerPrice" class="offer-price"></p>
+                        <a href="https://www.boundless-tallawah.com/offer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">See full offer details</a>
+                    </div>
+                    <div class="offer-selection">
+                        <input type="checkbox" id="offerSelector" aria-describedby="offerError paymentNote">
+                        <label for="offerSelector">Select this offer</label>
+                    </div>
+                    <p id="offerError" class="offer-error" role="alert" aria-live="assertive" hidden></p>
+                    <div class="offer-actions">
+                        <button type="button" id="checkoutButton" class="btn btn-primary" disabled>Continue to secure payment</button>
+                        <p id="paymentNote">Your completed conversation will be submitted before payment continues securely on Stripe, where you will enter all payment details.</p>
+                    </div>
+                </section>
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Submit Conversation</button>

@@ -310,6 +310,15 @@ main {
     outline-offset: 3px;
 }
 
+.offer-info {
+    margin-bottom: var(--spacing-stack-lg);
+    padding: var(--spacing-stack-md);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--primary-fixed);
+    color: var(--on-primary-fixed);
+}
+
 .offer-error {
     margin-top: var(--spacing-stack-md);
     padding: var(--spacing-stack-md);
