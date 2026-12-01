@@ -1,6 +1,7 @@
 import assert from 'assert';
 import { onRequestGet as getBanner } from '../functions/api/banner-message.js';
 import { onRequestPost as createProspect } from '../functions/api/prospects.js';
+import { onRequestPost as logPaymentAudit } from '../functions/api/payment-audit.js';
 import { onRequestGet as getStats } from '../functions/api/v1/dashboard/stats.js';
 import { onRequestGet as getMessages } from '../functions/api/v1/messages.js';
 import { onRequestGet as getInsights } from '../functions/api/v1/insights.js';
@@ -125,6 +126,37 @@ const insightContext = {
 const insights = await responseBody(await getInsights(insightContext));
 assert.strictEqual(insights[0].summary, 'Improve scheduling');
 assert.strictEqual(insights[0].sentiment, 'Positive');
+
+const auditRequest = (body) => ({
+  request: {
+    headers: { get: () => 'application/json' },
+    json: async () => body,
+  },
+  env,
+});
+
+const skippedAudit = await logPaymentAudit(auditRequest({}));
+assert.strictEqual(skippedAudit.status, 200);
+assert.strictEqual(database.inserts.length, 1);
+
+const loggedAudit = await logPaymentAudit(auditRequest({
+  checkout_session_id: 'cs_test_abc123',
+  utm_source: 'email',
+  utm_medium: 'link',
+  offer_code: 'caribbean-2026Q4-2027Q1-US4000',
+}));
+assert.strictEqual(loggedAudit.status, 201);
+assert.strictEqual(database.inserts.length, 2);
+assert(database.inserts[1].sql.includes('INSERT INTO payment_audit_logs'));
+assert.strictEqual(database.inserts[1].values[0], 'cs_test_abc123');
+assert.strictEqual(database.inserts[1].values[1], 'email');
+assert.strictEqual(database.inserts[1].values[6], 'caribbean-2026Q4-2027Q1-US4000');
+
+const invalidAudit = await logPaymentAudit({
+  request: { headers: { get: () => 'text/plain' }, json: async () => ({}) },
+  env,
+});
+assert.strictEqual(invalidAudit.status, 415);
 
 database.fail = true;
 const failedResponse = await createProspect({
