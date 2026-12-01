@@ -371,6 +371,39 @@ main {
     opacity: 0.7;
 }
 
+.payment-success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--spacing-stack-md);
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-full);
+    background: var(--tertiary-container);
+    color: var(--on-tertiary);
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.success-message h1 {
+    margin-bottom: var(--spacing-stack-md);
+    font-family: var(--font-display);
+    font-size: var(--headline-lg);
+    color: var(--tertiary);
+}
+
+.success-message p + p {
+    margin-top: var(--spacing-stack-md);
+}
+
+.success-message a:not(.btn) {
+    color: var(--primary);
+    text-underline-offset: 3px;
+}
+
+.payment-actions {
+    margin-top: var(--spacing-stack-lg);
+}
+
 /* Toast Notification */
 .toast {
     position: fixed;

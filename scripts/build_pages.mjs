@@ -70,5 +70,6 @@ writeFileSync(
     '/prospect /prospect/index.html 200',
     '/dashboard /dashboard/index.html 200',
     '/thank-you /thank-you/index.html 200',
+    '/payment-thank-you /payment-thank-you/index.html 200',
   ].join('\n') + '\n'
 );

@@ -18,6 +18,8 @@ The prospect page displays one optional offer below the conversation fields from
 
 Before enabling checkout, replace `REPLACE_WITH_STRIPE_PAYMENT_LINK` with the offer's real Stripe Payment Link. Only HTTPS URLs on `buy.stripe.com` are accepted. The placeholder intentionally produces an inline configuration error instead of redirecting. Configure each entry's unique code, content, optional price and currency, active status, optional ISO expiration date, and Payment Link in that file; no API, database, payment SDK, or Stripe secret key is used. Stripe collects all payment details on its hosted page.
 
+In the Stripe Payment Link's after-payment settings, redirect successful payments to `https://ask.boundless-tallawah.com/payment-thank-you`. The static page thanks the customer and provides next steps; it does not verify payment status or provide fulfillment, receipts, or payment reconciliation. Use the equivalent local `/payment-thank-you` route when previewing the page.
+
 The deploy script generates a Wrangler Pages config using the hard-coded project name and the D1 ID output by resource provisioning. It declares the existing D1 database as the `DB` binding without storing its account-specific ID in the repository.
 
 PR previews migrate and use only the staging D1 binding; they never migrate or write to production D1. Forked pull requests do not publish previews because their workflows cannot access the Cloudflare token. Confirmation emails remain deferred: the Pages form API does not use the former FastAPI SMTP implementation.
