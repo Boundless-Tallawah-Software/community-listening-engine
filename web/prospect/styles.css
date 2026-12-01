@@ -313,10 +313,10 @@ main {
 .offer-info {
     margin-bottom: var(--spacing-stack-lg);
     padding: var(--spacing-stack-md);
-    border: 1px solid var(--primary);
+    border: 1px solid #FFD100;
     border-radius: var(--radius-md);
-    background: var(--primary-fixed);
-    color: var(--on-primary-fixed);
+    background: #FFD100;
+    color: var(--on-secondary-container);
 }
 
 .offer-error {

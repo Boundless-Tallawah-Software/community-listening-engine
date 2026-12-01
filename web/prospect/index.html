@@ -49,6 +49,8 @@
         </div>
 
         <main>
+            <p id="offerPreselectedMessage" class="offer-info" role="status" hidden>Your offer has been pre-selected from the link you followed. Please fill out your conversation details above, then continue to secure payment.</p>
+
             <div class="info-banner" id="infoBanner">
                 <p class="info-message" id="infoMessage">{{ MESSAGE_TEXT }}</p>
                 <button class="close-banner" onclick="document.getElementById('infoBanner').style.display='none'" aria-label="Close">×</button>
@@ -101,7 +103,6 @@
 
                 <section class="form-section offer-section" aria-labelledby="offerHeading">
                     <h2 id="offerHeading">Optional offer</h2>
-                    <p id="offerPreselectedMessage" class="offer-info" role="status" hidden>Your offer has been pre-selected from the link you followed. Please fill out your conversation details above, then continue to secure payment.</p>
                     <div class="offer-details">
                         <h3 id="offerTitle"></h3>
                         <p id="offerDescription"></p>
