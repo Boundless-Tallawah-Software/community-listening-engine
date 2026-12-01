@@ -9,15 +9,6 @@
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>Community Listening Engine</h1>
-        </header>
-
-        <div class="info-banner" id="infoBanner">
-            <p class="info-message" id="infoMessage">{{ MESSAGE_TEXT }}</p>
-            <button class="close-banner" onclick="document.getElementById('infoBanner').style.display='none'" aria-label="Close">×</button>
-        </div>
-
         <div class="preamble-section">
             <div class="preamble-brand">
                 <a
@@ -58,6 +49,11 @@
         </div>
 
         <main>
+            <div class="info-banner" id="infoBanner">
+                <p class="info-message" id="infoMessage">{{ MESSAGE_TEXT }}</p>
+                <button class="close-banner" onclick="document.getElementById('infoBanner').style.display='none'" aria-label="Close">×</button>
+            </div>
+
             <form id="prospectForm">
                 <div class="form-section">
                     <h2>Owner Information</h2>
@@ -90,7 +86,7 @@
                 </div>
 
                 <div class="form-section">
-                    <h2>Conversation Details</h2>
+                    <h2>How can we help?</h2>
 
                     <div class="form-group">
                         <label for="painPoint">Describe the challenge you want solved *</label>
