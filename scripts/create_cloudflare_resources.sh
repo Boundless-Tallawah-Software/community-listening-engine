@@ -36,7 +36,11 @@ if [[ -n "${CLOUDFLARE_PAGES_PROJECT_NAME:-}" ]]; then
       const fs = require("node:fs");
       const data = JSON.parse(fs.readFileSync(0, "utf8"));
       const projects = Array.isArray(data) ? data : (data.result ?? []);
-      process.exit(projects.some((project) => project.name === process.env.PROJECT_NAME) ? 0 : 1);
+      const exists = projects.some((project) =>
+        project.name === process.env.PROJECT_NAME ||
+        project["Project Name"] === process.env.PROJECT_NAME
+      );
+      process.exit(exists ? 0 : 1);
     ' <<< "$projects"
   }
 

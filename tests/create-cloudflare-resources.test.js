@@ -34,7 +34,7 @@ fi
 
 if [[ "$1" == "pages" && "$2" == "project" && "$3" == "list" ]]; then
   if [[ -f "$STATE_DIR/project-created" ]]; then
-    printf '%s\\n' '[{"name":"community-listening-engine"}]'
+    printf '%s\\n' '[{"Project Name":"community-listening-engine"}]'
   else
     printf '%s\\n' '[]'
   fi
