@@ -13,6 +13,11 @@ Usage:
 ./deploy.sh staging       # Deploy to staging
 ```
 
+### `create_cloudflare_resources.sh`
+Creates or verifies the D1 database, Pages project, R2 bucket, KV namespace, and transcription queues used by the Cloudflare deployment.
+
+The Pages project check uses Wrangler's JSON output for an exact project-name match. Project creation retries transient Cloudflare API responses (HTTP 429, 502, 503, and 504, including malformed or unavailable upstream responses) up to three times. Set `PAGES_PROJECT_RETRY_DELAY_SECONDS` to change the delay between attempts; the default is five seconds.
+
 ### `config-url.sh`
 Configures the correct route URL in wrangler.toml for the target environment.
 
