@@ -12,6 +12,14 @@ The `main` CI deployment uploads the Pages site and its Functions. Same-reposito
 4. Configure Cloudflare Access applications/policies for `/dashboard*` and `/api/v1/*` on the custom hostname and Pages preview hostnames. Keep `/prospect` and `/api/prospects` public. Access policies are account-side configuration.
 5. Optionally set the GitHub Actions repository variable `CLOUDFLARE_INFORMATION_MESSAGE` to customize the prospect-page banner.
 
+### Optional offer and Stripe Payment Link
+
+The prospect page displays one optional offer below the conversation fields from the typed static configuration in `web/prospect/offers.js`. The default offer is shown without being selected; an active, unexpired offer can be displayed and selected with `/prospect?offer=CODE`. URL selection shows guidance but never submits the contact form or starts payment automatically. The contact form can still be submitted independently without selecting an offer. When a visitor selects an offer and activates checkout, the completed and valid conversation is submitted first; Stripe navigation occurs only after that submission succeeds.
+
+The configured offer uses a Stripe Payment Link. Only HTTPS URLs on `buy.stripe.com` are accepted. Configure each entry's unique code, content, optional price and currency, active status, optional ISO expiration date, and Payment Link in `web/prospect/offers.js`; no API, database, payment SDK, or Stripe secret key is used. Stripe collects all payment details on its hosted page.
+
+In the Stripe Payment Link's after-payment settings, redirect successful payments to `https://ask.boundless-tallawah.com/payment-thank-you?session_id={CHECKOUT_SESSION_ID}`. Stripe replaces `{CHECKOUT_SESSION_ID}` with the actual session ID after payment. You can append UTM parameters (e.g. `&utm_source=email&utm_medium=link`) to track the acquisition source; include `&offer=CODE` to record which offer was purchased. The page posts these parameters to `POST /api/payment-audit`, which stores them in the `payment_audit_logs` D1 table (migration `06`). The static page thanks the customer and provides next steps; it does not verify payment status or provide fulfillment, receipts, or payment reconciliation. Use the equivalent local `/payment-thank-you` route when previewing the page.
+
 The deploy script generates a Wrangler Pages config using the hard-coded project name and the D1 ID output by resource provisioning. It declares the existing D1 database as the `DB` binding without storing its account-specific ID in the repository.
 
 PR previews migrate and use only the staging D1 binding; they never migrate or write to production D1. Forked pull requests do not publish previews because their workflows cannot access the Cloudflare token. Confirmation emails remain deferred: the Pages form API does not use the former FastAPI SMTP implementation.

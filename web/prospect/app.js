@@ -1,7 +1,22 @@
+import { initializeOffer } from './offer-ui.js';
+
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('prospectForm');
     const successMessage = document.getElementById('successMessage');
     const submitButton = form.querySelector('button[type="submit"]');
+
+    initializeOffer({
+        elements: {
+            title: document.getElementById('offerTitle'),
+            description: document.getElementById('offerDescription'),
+            price: document.getElementById('offerPrice'),
+            selector: document.getElementById('offerSelector'),
+            checkoutButton: document.getElementById('checkoutButton'),
+            error: document.getElementById('offerError'),
+            preselectedMessage: document.getElementById('offerPreselectedMessage'),
+        },
+        submitConversation: () => submitProspectForm(),
+    });
 
     // Success toast notification
     function showSuccessToast(message) {
@@ -31,22 +46,15 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 4000);
     }
 
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
+    async function submitProspectForm() {
+        if (!form.reportValidity()) return false;
 
-        // Gather form data
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-
-        // Add timestamp
+        const data = Object.fromEntries(new FormData(form).entries());
         data.created_at = new Date().toISOString();
-
-        // Show loading state
         submitButton.disabled = true;
         submitButton.textContent = 'Submitting...';
 
         try {
-            // Send data to API
             const response = await fetch('/api/prospects', {
                 method: 'POST',
                 headers: {
@@ -55,19 +63,29 @@ document.addEventListener('DOMContentLoaded', function() {
                 body: JSON.stringify(data)
             });
 
-            if (response.ok) {
-                // Show toast notification and redirect to thank you page
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.detail || 'Failed to submit form');
+            }
+
+            return true;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Submit Conversation';
+        }
+    }
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        try {
+            if (await submitProspectForm()) {
                 showSuccessToast('✅ Your submission was successful!');
                 window.location.href = '/thank-you';
-            } else {
-                const errorData = await response.json();
-                throw new Error(errorData.detail || 'Failed to submit form');
             }
         } catch (error) {
             console.error('Error:', error);
             showErrorToast('❌ Error submitting form. Please try again later.');
-            submitButton.disabled = false;
-            submitButton.textContent = 'Submit Conversation';
         }
     });
 

@@ -57,10 +57,12 @@ copyFileSync(
   path.join(projectRoot, 'web/styles.css'),
   path.join(cssDirectory, 'dashboard.css')
 );
-copyFileSync(
-  path.join(projectRoot, 'web/prospect/app.js'),
-  path.join(staticDirectory, 'app.js')
-);
+for (const file of ['app.js', 'offers.js', 'offer-ui.js']) {
+  copyFileSync(
+    path.join(projectRoot, 'web/prospect', file),
+    path.join(staticDirectory, file)
+  );
+}
 writeFileSync(
   path.join(outputDirectory, '_redirects'),
   [
@@ -68,5 +70,6 @@ writeFileSync(
     '/prospect /prospect/index.html 200',
     '/dashboard /dashboard/index.html 200',
     '/thank-you /thank-you/index.html 200',
+    '/payment-thank-you /payment-thank-you/index.html 200',
   ].join('\n') + '\n'
 );

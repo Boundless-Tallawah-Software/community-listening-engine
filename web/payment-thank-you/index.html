@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You for Your Payment | Boundless Tallawah Software</title>
+    <link rel="stylesheet" href="/static/css/prospect.css">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <main>
+            <section class="success-message">
+                <div class="payment-success-icon" aria-hidden="true">✓</div>
+                <h1>Thank you for your payment.</h1>
+                <p>Your payment was completed on Stripe. Thank you for choosing the 3-Month Department Workflow &amp; Software Checkup.</p>
+                <p>Boundless Tallawah Software will contact you to arrange the next steps for your department’s checkup.</p>
+                <p>If you have any questions, email <a href="mailto:contact@boundless-tallawah.com">contact@boundless-tallawah.com</a>.</p>
+                <div class="payment-actions">
+                    <a class="btn btn-primary" href="https://www.boundless-tallawah.com/offer">Return to the offer</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Boundless Tallawah Software. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const tracking = {
+            checkout_session_id: params.get('session_id'),
+            utm_source: params.get('utm_source'),
+            utm_medium: params.get('utm_medium'),
+            utm_campaign: params.get('utm_campaign'),
+            utm_term: params.get('utm_term'),
+            utm_content: params.get('utm_content'),
+            offer_code: params.get('offer'),
+        };
+        const hasTracking = Object.values(tracking).some(Boolean);
+        if (hasTracking) {
+            fetch('/api/payment-audit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(tracking),
+            }).catch(() => {});
+        }
+    </script>
+</body>
+</html>

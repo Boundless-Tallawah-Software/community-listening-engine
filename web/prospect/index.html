@@ -9,15 +9,6 @@
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>Community Listening Engine</h1>
-        </header>
-
-        <div class="info-banner" id="infoBanner">
-            <p class="info-message" id="infoMessage">{{ MESSAGE_TEXT }}</p>
-            <button class="close-banner" onclick="document.getElementById('infoBanner').style.display='none'" aria-label="Close">×</button>
-        </div>
-
         <div class="preamble-section">
             <div class="preamble-brand">
                 <a
@@ -58,6 +49,13 @@
         </div>
 
         <main>
+            <p id="offerPreselectedMessage" class="offer-info" role="status" hidden>Your offer has been pre-selected from the link you followed. Please use the form below to tell us how we can help, then continue to secure payment.</p>
+
+            <div class="info-banner" id="infoBanner">
+                <p class="info-message" id="infoMessage">{{ MESSAGE_TEXT }}</p>
+                <button class="close-banner" onclick="document.getElementById('infoBanner').style.display='none'" aria-label="Close">×</button>
+            </div>
+
             <form id="prospectForm">
                 <div class="form-section">
                     <h2>Owner Information</h2>
@@ -90,7 +88,7 @@
                 </div>
 
                 <div class="form-section">
-                    <h2>Conversation Details</h2>
+                    <h2>How can we help?</h2>
 
                     <div class="form-group">
                         <label for="painPoint">Describe the challenge you want solved *</label>
@@ -102,6 +100,25 @@
                         <textarea id="manualProcess" name="manual_process" rows="6" placeholder="Describe the process you currently use..."></textarea>
                     </div>
                 </div>
+
+                <section class="form-section offer-section" aria-labelledby="offerHeading">
+                    <h2 id="offerHeading">Optional offer</h2>
+                    <div class="offer-details">
+                        <h3 id="offerTitle"></h3>
+                        <p id="offerDescription"></p>
+                        <p id="offerPrice" class="offer-price"></p>
+                        <a href="https://www.boundless-tallawah.com/offer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">See full offer details</a>
+                    </div>
+                    <div class="offer-selection">
+                        <input type="checkbox" id="offerSelector" aria-describedby="offerError paymentNote">
+                        <label for="offerSelector">Select this offer</label>
+                    </div>
+                    <p id="offerError" class="offer-error" role="alert" aria-live="assertive" hidden></p>
+                    <div class="offer-actions">
+                        <button type="button" id="checkoutButton" class="btn btn-primary" disabled>Continue to secure payment</button>
+                        <p id="paymentNote">Your completed conversation will be submitted before payment continues securely on Stripe, where you will enter all payment details.</p>
+                    </div>
+                </section>
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Submit Conversation</button>
@@ -122,7 +139,7 @@
         </footer>
     </div>
 
-    <script src="/static/app.js"></script>
+    <script type="module" src="/static/app.js"></script>
     <script>
         // Set initial message - can be changed via API or environment variables
         const infoMessage = document.getElementById('infoMessage');
